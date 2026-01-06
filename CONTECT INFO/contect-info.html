@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Harikrushna Multimedia Institute</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS Library CSS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e94e1b;       /* Vibrant orange */
+      --primary-dark: #c63f12;
+      --secondary: #0d47a1;     /* Deep blue */
+      --light-bg: #f8f9ff;
+      --dark: #0f1e3a;
+      --gray: #5a6678;
+      --shadow: 0 12px 45px rgba(233, 78, 27, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-bg);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--secondary) 0%, #1565c0 100%);
+      color: white;
+      padding: 160px 0 110px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.15) 0%, transparent 65%);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 8vw, 5rem);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.35rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Get in Touch + Info Cards */
+    .get-in-touch {
+      padding: 120px 0 100px;
+      background: white;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .info-card:hover,
+    .info-card:active {
+      transform: translateY(-14px) scale(1.03);
+      box-shadow: 0 28px 80px rgba(233,78,27,0.28);
+    }
+
+    .card-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.3rem;
+      margin: 0 auto 1.4rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+      transition: color 0.4s ease;
+    }
+
+    .info-card:hover h3,
+    .info-card:active h3 {
+      color: var(--primary);
+    }
+
+    .info-card p,
+    .info-card a {
+      color: var(--gray);
+      font-size: 1.1rem;
+      transition: color 0.4s ease;
+    }
+
+    .info-card:hover p,
+    .info-card:hover a,
+    .info-card:active p,
+    .info-card:active a {
+      color: var(--primary-dark);
+    }
+
+    .info-card a {
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .info-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Form + Map Section */
+    .contact-main {
+      padding: 100px 0;
+      background: var(--light-bg);
+    }
+
+    .form-map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    form .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 15px 18px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(233,78,27,0.15);
+      outline: none;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 42px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(233,78,27,0.3);
+    }
+
+    .map-section iframe {
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      height: 520px;
+    }
+
+    @media (max-width: 992px) {
+      .form-map-grid {
+        grid-template-columns: 1fr;
+        gap: 4.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero { padding: 110px 0 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 data-aos="fade-up" data-aos-duration="1000">Contact Us</h1>
+      <p data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+        We'd love to hear from you! Reach out for course inquiries, admissions, or to book a free demo class.
+      </p>
+    </div>
+  </section>
+
+  <!-- Get in Touch + Info -->
+  <section class="get-in-touch">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Get in <span>Touch</span></h2>
+      <p style="text-align:center; max-width:720px; margin:0 auto 3rem; color:#555; font-size:1.15rem;" data-aos="fade-up" data-aos-delay="200">
+        Ready to start your creative journey? Contact us today to learn more about our multimedia courses and how we can help you achieve your goals.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-icon">📍</div>
+          <h3>Visit Our Campus</h3>
+          <p>Shop No-7, Millennium Arcade, Hazira Rd,<br>below You Broadband, opposite Royal Enfield Showroom,<br>Adajan Gam, Adajan,<br>Surat, Gujarat 395009</p>
+        </div>
+
+        <div class="info-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="card-icon">📞</div>
+          <h3>Call Us</h3>
+          <p><a href="tel:+919664833542">+91 96648 33542</a></p>
+        </div>
+
+        <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="card-icon">✉️</div>
+          <h3>Email Us</h3>
+          <p><a href="mailto:info@harikrishnamultimedia.com">info@harikrishnamultimedia.com</a></p>
+        </div>
+
+        <div class="info-card" data-aos="fade-up" data-aos-delay="550">
+          <div class="card-icon">🕒</div>
+          <h3>Working Hours</h3>
+          <p>Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + Map -->
+  <section class="contact-main">
+    <div class="container">
+      <div class="form-map-grid">
+
+        <!-- Form -->
+        <div data-aos="fade-right" data-aos-duration="900">
+          <h2 class="section-title" style="text-align:left;">Send us a Message</h2>
+          <p style="margin-bottom:2rem; color:#555;" data-aos="fade-up" data-aos-delay="150">We'll get back to you within 24 hours!</p>
+
+          <form>
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" required placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+              <label for="course">Course of Interest *</label>
+              <select id="course" required>
+                <option value="">Select course...</option>
+                <option>Graphic Design</option>
+                <option>Web Design & Development</option>
+                <option>Video Editing & VFX</option>
+                <option>Animation & Motion Graphics</option>
+                <option>UI/UX Design</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" rows="6" required placeholder="Tell us about your goals and any questions you have..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Map -->
+        <div class="map-section" data-aos="fade-left" data-aos-duration="900">
+          <h2 class="section-title" style="text-align:left;">Find Us on Map</h2>
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.25!2d72.785!3d21.195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04e0000000001%3A0x0!2sRoyal%20Enfield%20Showroom%2C%20Adajan%2C%20Surat!5e0!3m2!1sen!2sin!4v1730000000000!5m2!1sen!2sin" 
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AOS Library JS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  
+  <!-- Initialize AOS -->
+  <script>
+    AOS.init({
+      duration: 900,
+      once: true,
+      easing: 'ease-out-quart',
+      offset: 80
+    });
+
+    // Demo form submission feedback
+    document.querySelector('form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Thank you! Your message has been sent (this is a demo).');
+    });
+  </script>
+
+</body>
+</html>

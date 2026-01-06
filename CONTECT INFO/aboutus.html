@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Harikrushna Multimedia Institute</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS - Animate On Scroll Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- <section class="video-section">
+  <div class="container">
+    <h2>Welcome to Harikrushna Multimedia</h2>
+    
+    <div class="video-wrapper">
+      YouTube example -->
+      <!-- <iframe 
+        width="100%" 
+        height="100%" 
+        src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=YOUR_VIDEO_ID&controls=0&showinfo=0&rel=0" 
+        title="Harikrushna Institute Video"
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section> -->
+
+<!-- <style>
+  /* Same wrapper as above */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+</style> -->
+
+  <section class="hero-video">
+  <video 
+    autoplay 
+    muted 
+    loop 
+    playsinline
+    class="bg-video"
+  >
+    <source src="video3.mp4" type="video/mp4">
+    <!-- Optional fallback image -->
+    <!-- <img src="fallback-poster.jpg" alt="Background video fallback"> -->
+  </video>
+</section>
+
+<style>
+  .hero-video {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+  }
+
+  .bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.4); /* semi-transparent overlay */
+    border-radius: 12px;
+    max-width: 900px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-content h1 span {
+    color: #d32f2f;
+  }
+
+  .tagline {
+    font-size: 2rem;
+    font-weight: 300;
+    margin: 1rem 0;
+  }
+
+  /* Optional: darken overlay */
+  .hero-video::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 253, 253, 0); /* blue tint overlay */
+    z-index: 1;
+  }
+</style>
+  
+  <style>
+    :root {
+      --primary: #d32f2f;
+      --secondary: #3527fc;
+      --dark: #2b6cf7;
+      --light: #f8f9ff;
+      --gray: #4a5568;
+      --shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero with Parallax-like effect */
+    .hero {
+      background: linear-gradient(135deg, var(--secondary) 0%, #0d47a1 100%);
+      color: white;
+      padding: 180px 0 140px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.18) 0%, transparent 60%);
+      opacity: 0.7;
+    }
+
+    .logo {
+      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .tagline {
+      font-size: 1.6rem;
+      font-weight: 300;
+      opacity: 0.92;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Content Sections */
+    .about-content, .mission-vision, .courses-section {
+      padding: 120px 0;
+    }
+
+    .flex-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .text-side h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .text-side h1 span {
+      color: var(--primary);
+    }
+
+    .banner-image {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .banner-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.8s ease;
+    }
+
+    .banner-image:hover img {
+      transform: scale(1.06) rotate(1deg);
+    }
+
+    /* Mission & Vision Cards */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .mv-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3.5rem 2.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mv-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(25,118,210,0.08));
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .mv-card:hover::before {
+      opacity: 1;
+    }
+
+    .mv-card:hover {
+      transform: translateY(-16px) scale(1.02);
+      box-shadow: 0 30px 70px rgba(25,118,210,0.25);
+    }
+
+    .mv-card h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .mv-card h3 span {
+      color: var(--primary);
+    }
+
+    /* Course Cards with Stagger Animation */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-top: 4rem;
+    }
+
+    .course-item {
+      background: white;
+      border-radius: 16px;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      border: 1px solid #e0e0e0;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .course-item:hover {
+      transform: translateY(-12px) scale(1.04);
+      border-color: var(--primary);
+      box-shadow: 0 20px 50px rgba(211,47,47,0.18);
+    }
+
+    .course-item p {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* Footer-like accent */
+    .accent-line {
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      margin: 100px auto 0;
+      max-width: 300px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 992px) {
+      .flex-container, .mv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero" data-aos="fade-down" data-aos-duration="1200">
+    <div class="container">
+      <div class="logo">HARI<span>KRUSHNA</span></div>
+      <div class="tagline">MULTIMEDIA INSTITUTE</div>
+      <p style="font-size:1.3rem; opacity:0.9; max-width:700px; margin:2rem auto;">
+        ISO 9001:2015 CERTIFIED INSTITUTION • www.harikrushnamultimedia.com
+      </p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="about-content">
+    <div class="container">
+      <div class="flex-container">
+        <div class="text-side" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000">
+          <h1>About Harikrushna<span> Multimedia Institute</span></h1>
+          <p>Harikrushna Multimedia Institute is dedicated to shaping the next generation of creative professionals through a modern approach to multimedia education.</p>
+          <p>Established with a vision to make students industry-ready, we offer skill-based career courses in Animation, VFX, UI/UX Design, Digital Marketing, Video Editing, Graphic Design, and other creative fields.</p>
+          <p>Our training blends theoretical knowledge with hands-on practical experience, ensuring students gain real-world skills while exploring their artistic potential.</p>
+        </div>
+
+        <div class="banner-image" data-aos="fade-left" data-aos-delay="400" data-aos-duration="1200">
+          <img src="https://images.unsplash.com/photo-1557683316-973673baf926?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+               alt="Futuristic creative digital workspace">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="mission-vision" style="background:var(--light);">
+    <div class="container">
+      <div class="mv-grid">
+        <div class="mv-card" data-aos="zoom-in-up" data-aos-delay="100">
+          <h3><span>>>></span> Mission <span></span></h3>
+          <p>To spread the latest industry knowledge to students and make our programs employable in their selected job profession.</p>
+        </div>
+
+        <div class="mv-card" data-aos="zoom-in-up" data-aos-delay="300">
+          <h3><span>>>></span> Vision <span></span></h3>
+          <p>We are committed to producing high-quality manpower to fuel the ever-growing needs of the various verticals of the Media & Entertainment Industry.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="courses-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Career + Skill + <span>Technology</span></h2>
+
+      <div class="courses-grid">
+        <div class="course-item" data-aos="flip-up" data-aos-delay="50"><p>3D Architectural</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="100"><p>Video Editing</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="150"><p>Full Stack Development</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="200"><p>Visual Effect (VFX)</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="250"><p>2D/3D Animation</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="300"><p>Back-end Development</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="350"><p>Graphic Design</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="400"><p>UI/UX Design</p></div>
+        <!-- ... more items with increasing delay -->
+        <div class="course-item" data-aos="flip-up" data-aos-delay="450"><p>Flutter Development</p></div>
+        <div class="course-item" data-aos="flip-up" data-aos-delay="500"><p>Android App Development</p></div>
+      </div>
+
+      <div class="accent-line" data-aos="zoom-in" data-aos-delay="800"></div>
+    </div>
+  </section>
+
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,           // animate only once
+      duration: 1000,
+      easing: 'ease-out-cubic',
+      offset: 80
+    });
+
+    // Optional: Add click interaction to course cards
+    document.querySelectorAll('.course-item').forEach(card => {
+      card.addEventListener('click', () => {
+        card.style.transform = 'scale(1.08)';
+        setTimeout(() => {
+          card.style.transform = 'scale(1)';
+        }, 300);
+      });
+    });
+  </script>
+
+</body>
+</html>
